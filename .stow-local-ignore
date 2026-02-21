@@ -1,0 +1,18 @@
+# Git
+\.git
+\.gitignore
+
+# macOS
+\.DS_Store
+
+# Documentation
+README\.md
+
+# Claude Code
+\.claude
+
+# Backups
+\.backups
+
+# Images
+img

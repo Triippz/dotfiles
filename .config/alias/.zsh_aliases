@@ -1,0 +1,37 @@
+#######################################################
+# Set the default editor
+# Examples: vim, nvim, emacs, nano, micro, helix, pico,
+# or gui apps like kate, gedit, notepadqq, or vscodium
+# NOTE: In Git Bash, you can use something like "/c/Program\ Files/Notepad++/notepad++.exe"
+#######################################################
+
+export EDITOR=nvim
+export VISUAL=nvim
+export SUDO_EDITOR=nvim
+export FCEDIT=nvim
+
+# We will default to use either Neovim https://neovim.io or vim instead of vi
+# NOTE: vi is POSIX compliant but vim has more features and Neovim is more extensible
+# http://www.viemu.com/a-why-vi-vim.html
+# https://www.linuxfordevices.com/tutorials/linux/vim-vs-neovim
+if [[ -x "$(command -v nvim)" ]]; then
+	alias vi='nvim'
+	alias vim='nvim'
+	alias svi='sudo nvim'
+	alias vis='nvim "+set si"'
+elif [[ -x "$(command -v vim)" ]]; then
+	alias vi='vim'
+	alias svi='sudo vim'
+	alias vis='vim "+set si"'
+fi
+
+#######################################################
+# Set default variable values
+# These variables can be overridden in one of these environment variable files:
+# ~/.env
+# ~/.envrc
+# ~/.config/bashrc/config
+#######################################################
+
+# Quick-reference Neovim keybinding cheatsheet (Tokyo Night themed)
+alias keys='bash ~/.config/scripts/nvim-keys.sh'

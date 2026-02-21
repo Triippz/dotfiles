@@ -1,0 +1,64 @@
+gui:
+  # ── Minimal UI ──
+  showListFooter: false
+  showCommandLog: false
+  showBottomLine: false
+  showPanelJumps: false
+  showRandomTip: false
+  disableStartupPopups: true
+  # ── Layout ──
+  sidePanelWidth: 0.25
+  expandFocusedSidePanel: true
+  expandedSidePanelWeight: 2
+  splitDiff: auto
+  # ── File list ──
+  showNumstatInFilesView: true
+  showFileTree: true
+  showFileIcons: true
+  # ── Borders ──
+  border: rounded
+  # ── Behavior ──
+  quitOnTopLevelReturn: true
+  confirmOnQuit: false
+  # ── Theme ──
+  nerdFontsVersion: "3"
+  branchColors:
+    'main': red
+    'master': red
+  theme:
+    activeBorderColor:
+      - "#ff9e64"
+      - "bold"
+    inactiveBorderColor:
+      - "#27a1b9"
+    searchingActiveBorderColor:
+      - "#ff9e64"
+      - "bold"
+    optionsTextColor:
+      - "#7aa2f7"
+    selectedLineBgColor:
+      - "#283457"
+    cherryPickedCommitFgColor:
+      - "#7aa2f7"
+    cherryPickedCommitBgColor:
+      - "#bb9af7"
+    markedBaseCommitFgColor:
+      - "#7aa2f7"
+    markedBaseCommitBgColor:
+      - "#e0af68"
+    unstagedChangesColor:
+      - "#db4b4b"
+    defaultFgColor:
+      - "#c0caf5"
+git:
+  pagers:
+    - colorArg: always
+      pager: delta --dark --paging=never
+customCommands:
+  - key: "<c-a>"
+    context: "files"
+    description: "Generate AI commit message"
+    command: >-
+      msg=$(git diff --staged | claude -p 'Generate a single concise git commit message using conventional commits format. Output ONLY the raw commit message, no markdown, no code blocks, no backticks, no explanation.' --model haiku --output-format text) && printf '%s' "$msg" > .git/COMMIT_EDITMSG && ${EDITOR:-nvim} .git/COMMIT_EDITMSG && [ -s .git/COMMIT_EDITMSG ] && git commit -F .git/COMMIT_EDITMSG
+    loadingText: "Generating commit message with Claude..."
+    output: terminal
